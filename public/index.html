@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimarite Arcade — every way to win a sumo bout</title>
+<meta name="description" content="Kimarite Arcade: watch the winning moves of sumo as pixel-art replays, at full speed and in slow motion, explained in plain English.">
+<meta name="theme-color" content="#16112b">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Kimarite Arcade</h1>
+  <p class="tag">Every way to win a sumo bout, replayed fast and in slow motion.</p>
+</header>
+
+<main>
+  <section class="cabinet" aria-label="Replay">
+    <div class="screen">
+      <canvas id="stage" width="176" height="104" role="img" aria-label="Pixel-art replay of a sumo winning move"></canvas>
+      <div id="banner" class="banner" hidden></div>
+    </div>
+    <p id="cue" class="cue">&nbsp;</p>
+
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Speed">
+        <button id="fast" type="button" aria-pressed="true">Fast</button>
+        <button id="slow" type="button" aria-pressed="false">Slow motion</button>
+      </div>
+      <div class="seg" role="group" aria-label="Playback">
+        <button id="back" type="button" aria-label="Back one frame">&#9664;</button>
+        <button id="pause" type="button">Pause</button>
+        <button id="fwd" type="button" aria-label="Forward one frame">&#9654;</button>
+      </div>
+    </div>
+    <label class="scrub"><span class="sr-only">Position in the move</span>
+      <input id="scrub" type="range" min="0" max="1000" value="0" step="1">
+    </label>
+
+    <div class="now">
+      <h2 id="name-en">Loading…</h2>
+      <p class="jp"><span id="name-jp"></span> <span id="name-cat" class="chip"></span></p>
+      <p id="what"></p>
+      <p id="watch" class="watch"></p>
+    </div>
+  </section>
+
+  <section class="primer" aria-label="New to sumo?">
+    <h2>New to sumo?</h2>
+    <p>A bout is over the moment a wrestler <strong>steps out of the ring</strong> or <strong>touches the clay with anything but the soles of his feet</strong>. The move that made it happen is the <em>kimarite</em> (say “kee-mah-ree-teh”): there are 82 of them, plus 5 ways to lose by accident.</p>
+    <p>In every replay here, <span class="blue">blue</span> wins and <span class="red">red</span> loses.</p>
+  </section>
+
+  <section aria-label="All moves">
+    <h2 class="list-title">All 87 ways to win <span id="count" class="chip"></span></h2>
+    <div id="list"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Original pixel animation and wording. Move names follow the standard list of 82 techniques and 5 non-technique wins.</p>
+  <p>Want to try or watch amateur sumo in the US? See the <a href="https://www.ussumo.org/" rel="noopener noreferrer">United States Sumo Federation</a>.</p>
+</footer>
+<noscript><p class="noscript">Kimarite Arcade needs JavaScript to play the replays.</p></noscript>
+
+<script src="catalog.js" defer></script>
+<script src="rig.js" defer></script>
+<script src="raster.js" defer></script>
+<script src="player.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

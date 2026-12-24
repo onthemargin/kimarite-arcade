@@ -1,0 +1,89 @@
+// Kimarite Arcade — the 82 winning techniques and 5 non-technique wins, in plain English first.
+// Names and grouping are the standard list; the English wording here is our own.
+(function (root) {
+  'use strict';
+
+  const CATEGORIES = [
+    { id: 'kihonwaza',   en: 'Pushes and force-outs', jp: 'Kihonwaza',   blurb: 'The basics. Most bouts end with one of these.' },
+    { id: 'nagete',      en: 'Throws',                jp: 'Nagete',      blurb: 'Turning and tipping the other wrestler over.' },
+    { id: 'kakete',      en: 'Trips and leg grabs',   jp: 'Kakete',      blurb: 'Winning by attacking a leg or a foot.' },
+    { id: 'hinerite',    en: 'Twists',                jp: 'Hinerite',    blurb: 'Wrenching the other wrestler down sideways.' },
+    { id: 'sorite',      en: 'Backward drops',        jp: 'Sorite',      blurb: 'Bending backwards to drop him behind you. Very rare.' },
+    { id: 'tokushuwaza', en: 'Special moves',         jp: 'Tokushuwaza', blurb: 'Slap-downs, lifts, and attacks from behind.' },
+    { id: 'hiwaza',      en: 'Accidental losses',     jp: 'Hiwaza',      blurb: 'No technique: the loser beat himself.' },
+  ];
+
+  // [id, Japanese name, plain English name, common?]
+  const ROWS = {
+    kihonwaza: [
+      ['abisetaoshi', 'Abisetaoshi', 'Backward force-down'], ['oshidashi', 'Oshidashi', 'Push out', 1],
+      ['oshitaoshi', 'Oshitaoshi', 'Push down', 1], ['tsukidashi', 'Tsukidashi', 'Thrust out', 1],
+      ['tsukitaoshi', 'Tsukitaoshi', 'Thrust down'], ['yorikiri', 'Yorikiri', 'Force out', 1],
+      ['yoritaoshi', 'Yoritaoshi', 'Force out and down', 1],
+    ],
+    nagete: [
+      ['ipponzeoi', 'Ipponzeoi', 'One-arm shoulder throw'], ['kakenage', 'Kakenage', 'Hooking leg throw'],
+      ['koshinage', 'Koshinage', 'Hip throw'], ['kotenage', 'Kotenage', 'Arm-lock throw', 1],
+      ['kubinage', 'Kubinage', 'Headlock throw'], ['nichonage', 'Nichōnage', 'Leg-block body drop'],
+      ['shitatedashinage', 'Shitatedashinage', 'Pulling underarm throw'], ['shitatenage', 'Shitatenage', 'Underarm throw', 1],
+      ['sukuinage', 'Sukuinage', 'Beltless scoop throw', 1], ['tsukaminage', 'Tsukaminage', 'Lifting throw'],
+      ['uwatedashinage', 'Uwatedashinage', 'Pulling overarm throw'], ['uwatenage', 'Uwatenage', 'Overarm throw', 1],
+      ['yaguranage', 'Yaguranage', 'Inner-thigh lift throw'],
+    ],
+    kakete: [
+      ['ashitori', 'Ashitori', 'Leg pick'], ['chongake', 'Chongake', 'Heel hook pull'],
+      ['kawazugake', 'Kawazugake', 'Tangled-leg back drop'], ['kekaeshi', 'Kekaeshi', 'Foot sweep'],
+      ['ketaguri', 'Ketaguri', 'Ankle kick and pull'], ['kirikaeshi', 'Kirikaeshi', 'Backward knee trip'],
+      ['komatasukui', 'Komatasukui', 'Thigh scoop'], ['kozumatori', 'Kozumatori', 'Ankle pick'],
+      ['mitokorozeme', 'Mitokorozeme', 'Triple attack'], ['nimaigeri', 'Nimaigeri', 'Ankle kick twist'],
+      ['omata', 'Ōmata', 'Far-thigh scoop'], ['sotogake', 'Sotogake', 'Outside leg trip'],
+      ['sotokomata', 'Sotokomata', 'Outer thigh scoop'], ['susoharai', 'Susoharai', 'Rear foot sweep'],
+      ['susotori', 'Susotori', 'Ankle grab'], ['tsumatori', 'Tsumatori', 'Rear toe pick'],
+      ['uchigake', 'Uchigake', 'Inside leg trip'], ['watashikomi', 'Watashikomi', 'Thigh grab push-down'],
+    ],
+    hinerite: [
+      ['amiuchi', 'Amiuchi', "Fisherman's throw"], ['gasshohineri', 'Gasshōhineri', 'Clasped-hands twist'],
+      ['harimanage', 'Harimanage', 'Backward belt throw'], ['kainahineri', 'Kainahineri', 'Two-hand arm twist'],
+      ['katasukashi', 'Katasukashi', 'Under-shoulder swing', 1], ['kotehineri', 'Kotehineri', 'Arm-lock twist'],
+      ['kubihineri', 'Kubihineri', 'Head twist'], ['makiotoshi', 'Makiotoshi', 'Beltless twist-down'],
+      ['osakate', 'Ōsakate', 'Backward overarm twist'], ['sabaori', 'Sabaori', 'Forward bear-down'],
+      ['sakatottari', 'Sakatottari', 'Arm-bar counter'], ['shitatehineri', 'Shitatehineri', 'Underarm twist'],
+      ['sotomuso', 'Sotomusō', 'Outer-thigh prop twist'], ['tokkurinage', 'Tokkurinage', 'Two-hand head twist'],
+      ['tottari', 'Tottari', 'Arm-bar throw'], ['tsukiotoshi', 'Tsukiotoshi', 'Thrust-down twist', 1],
+      ['uchimuso', 'Uchimusō', 'Inner-thigh prop twist'], ['uwatehineri', 'Uwatehineri', 'Overarm twist'],
+      ['zubuneri', 'Zubuneri', 'Head-pivot twist'],
+    ],
+    sorite: [
+      ['izori', 'Izori', 'Backward body drop'], ['kakezori', 'Kakezori', 'Hooking backward drop'],
+      ['shumokuzori', 'Shumokuzori', 'Shoulder-carry backward drop'], ['sototasukizori', 'Sototasukizori', 'Outer reverse backward drop'],
+      ['tasukizori', 'Tasukizori', 'Reverse backward drop'], ['tsutaezori', 'Tsutaezori', 'Under-arm slip drop'],
+    ],
+    tokushuwaza: [
+      ['hatakikomi', 'Hatakikomi', 'Slap down', 1], ['hikiotoshi', 'Hikiotoshi', 'Pull down', 1],
+      ['hikkake', 'Hikkake', 'Arm-grab pull-past'], ['kimedashi', 'Kimedashi', 'Arm-clamp force-out'],
+      ['kimetaoshi', 'Kimetaoshi', 'Arm-clamp force-down'], ['okuridashi', 'Okuridashi', 'Push out from behind', 1],
+      ['okurigake', 'Okurigake', 'Trip from behind'], ['okurihikiotoshi', 'Okurihikiotoshi', 'Pull down from behind'],
+      ['okurinage', 'Okurinage', 'Throw from behind'], ['okuritaoshi', 'Okuritaoshi', 'Push down from behind'],
+      ['okuritsuridashi', 'Okuritsuridashi', 'Lift out from behind'], ['okuritsuriotoshi', 'Okuritsuriotoshi', 'Lift and slam from behind'],
+      ['sokubiotoshi', 'Sokubiotoshi', 'Neck chop down'], ['tsuridashi', 'Tsuridashi', 'Lift out'],
+      ['tsuriotoshi', 'Tsuriotoshi', 'Lift and slam'], ['ushiromotare', 'Ushiromotare', 'Backward lean-out'],
+      ['utchari', 'Utchari', 'Last-second pivot throw'], ['waridashi', 'Waridashi', 'Upper-arm force-out'],
+      ['yobimodoshi', 'Yobimodoshi', 'Pull-in and slam'],
+    ],
+    hiwaza: [
+      ['fumidashi', 'Fumidashi', 'Accidental step back out'], ['isamiashi', 'Isamiashi', 'Overstep'],
+      ['koshikudake', 'Koshikudake', 'Collapse'], ['tsukihiza', 'Tsukihiza', 'Knee touch'],
+      ['tsukite', 'Tsukite', 'Hand touch'],
+    ],
+  };
+
+  const MOVES = [];
+  for (const c of CATEGORIES) for (const r of ROWS[c.id]) MOVES.push({ id: r[0], jp: r[1], en: r[2], cat: c.id, common: !!r[3] });
+
+  // Moves with an animation file in moves/<id>.js. Everything else shows as coming soon.
+  const READY = ['yorikiri', 'uwatenage'];
+
+  const api = { CATEGORIES: CATEGORIES, MOVES: MOVES, READY: READY };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.KACatalog = api;
+})(typeof window !== 'undefined' ? window : globalThis);

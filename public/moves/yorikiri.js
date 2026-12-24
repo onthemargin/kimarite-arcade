@@ -5,6 +5,8 @@
     id: 'yorikiri',
     result: 'out',
     seconds: 3.2,
+    // Cartoon video: two clips joined (4 s + 3 s). at = where they join in the video, t = that point in the move.
+    video: { at: [0, 4 / 7, 1], t: [0, 0.56, 1] },
     what: 'Chest to chest, the winner grips the belt and walks the other wrestler backwards out of the ring.',
     watch: 'The hands on the belt, and the red wrestler running out of room.',
     cues: [

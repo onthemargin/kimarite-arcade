@@ -5,7 +5,7 @@ wins — as pixel-art replays you can watch at full speed, in slow motion, or fr
 with a plain-English explanation of each. Made for people who are new to sumo.
 
 Static site: plain HTML, CSS and JavaScript drawing on a canvas. No build step, no
-dependencies, no image or video files. Serve `public/` with any web server.
+dependencies. The only media files are the short cartoon clips in `public/video/`. Serve `public/` with any web server.
 
 ## How it works
 
@@ -18,6 +18,9 @@ dependencies, no image or video files. Serve `public/` with any web server.
 - `public/player.js` — loop timing: hold the stance, play the move, hold the finish.
 - `public/moves/<id>.js` — one file per move: key poses, captions, and one sentence saying
   what happens. Blue (a) always wins; red (b) always loses.
+- `public/video/<id>.mp4` — optional cartoon version of a move: AI-generated clips between
+  key poses taken from the pixel replay, joined into one silent video. A move file declares it
+  with `video: { at, t }`; the page falls back to the pixel replay if the video cannot play.
 - `public/app.js` — the page.
 
 ## Adding a move

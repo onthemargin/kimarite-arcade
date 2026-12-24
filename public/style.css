@@ -18,6 +18,9 @@ h1 { font: 800 clamp(26px, 8.5vw, 46px)/1 var(--mono); letter-spacing: .04em; te
 .cabinet { background: var(--panel); border: 3px solid var(--line); border-radius: 10px; padding: 10px; box-shadow: 0 6px 0 #0b0818; }
 .screen { position: relative; border: 3px solid #0b0818; border-radius: 6px; overflow: hidden; background: #16112b; }
 canvas { display: block; width: 100%; height: auto; aspect-ratio: 176 / 104; image-rendering: crisp-edges; image-rendering: pixelated; }
+video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #16112b; }
+canvas[hidden], video[hidden] { display: none; }
+.looks { margin-top: 8px; }
 .banner { position: absolute; left: 0; right: 0; top: 16%; text-align: center; pointer-events: none;
           font: 800 clamp(20px, 7vw, 40px)/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
           color: var(--gold); text-shadow: 3px 3px 0 #0b0818, -1px -1px 0 #0b0818, 1px -1px 0 #0b0818, -1px 1px 0 #0b0818; }

@@ -5,6 +5,8 @@
     id: 'uwatenage',
     result: 'down',
     seconds: 3,
+    // Cartoon video: two clips joined (4 s + 3 s). at = where they join in the video, t = that point in the move.
+    video: { at: [0, 4 / 7, 1], t: [0, 0.6, 1] },
     what: 'The winner reaches over the other wrestler\'s arm to grab the belt, then turns and tips him over onto the clay.',
     watch: 'Blue\'s arm going over the top, then the sudden turn.',
     cues: [

@@ -27,6 +27,16 @@ module.exports = function check(move) {
     if (i) assert.ok(c.t > move.cues[i - 1].t, 'cue times ascend');
   }
 
+  // Optional cartoon video: clips joined end to end, each covering a stretch of the move.
+  if (move.video) {
+    const v = move.video;
+    assert.ok(Array.isArray(v.at) && Array.isArray(v.t) && v.at.length === v.t.length && v.at.length >= 2, 'video.at and video.t are equal-length lists');
+    for (const list of [v.at, v.t]) {
+      assert.strictEqual(list[0], 0); assert.strictEqual(list[list.length - 1], 1);
+      for (let i = 1; i < list.length; i++) assert.ok(list[i] > list[i - 1], 'video marks ascend');
+    }
+  }
+
   // Start: both on their feet, inside the ring, facing each other, a (the winner) on the left.
   const s0 = R.sample(move, 0), a0 = R.solve(s0.a), b0 = R.solve(s0.b);
   assert.deepStrictEqual(R.contacts(a0).concat(R.contacts(b0)), [], 'nobody is down at the start');

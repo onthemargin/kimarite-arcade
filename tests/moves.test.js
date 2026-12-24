@@ -17,5 +17,8 @@ for (const id of files) {
     const move = require(path.join(dir, id + '.js'));
     assert.strictEqual(move.id, id, 'file name matches id');
     check(move);
+    const film = path.join(__dirname, '../public/video', id + '.mp4');
+    assert.strictEqual(fs.existsSync(film), !!move.video, 'a move has a video file exactly when it declares video');
+    if (move.video) assert.ok(fs.statSync(film).size < 2 * 1024 * 1024, 'video is under 2 MB');
   });
 }

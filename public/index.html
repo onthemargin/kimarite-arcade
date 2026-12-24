@@ -18,6 +18,7 @@
   <section class="cabinet" aria-label="Replay">
     <div class="screen">
       <canvas id="stage" width="176" height="104" role="img" aria-label="Pixel-art replay of a sumo winning move"></canvas>
+      <video id="film" muted playsinline preload="auto" hidden></video>
       <div id="banner" class="banner" hidden></div>
     </div>
     <p id="cue" class="cue">&nbsp;</p>
@@ -31,6 +32,12 @@
         <button id="back" type="button" aria-label="Back one frame">&#9664;</button>
         <button id="pause" type="button">Pause</button>
         <button id="fwd" type="button" aria-label="Forward one frame">&#9654;</button>
+      </div>
+    </div>
+    <div id="looks" class="controls looks" hidden>
+      <div class="seg" role="group" aria-label="Look">
+        <button id="look-film" type="button" aria-pressed="true">Cartoon</button>
+        <button id="look-pixel" type="button" aria-pressed="false">Pixel</button>
       </div>
     </div>
     <label class="scrub"><span class="sr-only">Position in the move</span>
@@ -58,7 +65,7 @@
 </main>
 
 <footer>
-  <p>Original pixel animation and wording. Move names follow the standard list of 82 techniques and 5 non-technique wins.</p>
+  <p>Original pixel animation and wording. The cartoon clips are AI-generated from that pixel animation. Move names follow the standard list of 82 techniques and 5 non-technique wins.</p>
   <p>Want to try or watch amateur sumo in the US? See the <a href="https://www.ussumo.org/" rel="noopener noreferrer">United States Sumo Federation</a>.</p>
 </footer>
 <noscript><p class="noscript">Kimarite Arcade needs JavaScript to play the replays.</p></noscript>

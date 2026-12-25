@@ -84,13 +84,18 @@
   // until their video is added here.
   const READY = [
     'abisetaoshi', 'amiuchi', 'ashitori', 'chongake', 'gasshohineri', 'harimanage', 'hatakikomi',
-    'hikiotoshi', 'hikkake', 'ipponzeoi', 'isamiashi', 'izori', 'kainahineri', 'kakenage',
+    'hikiotoshi', 'hikkake', 'ipponzeoi', 'isamiashi', 'izori', 'kainahineri',
     'katasukashi', 'kawazugake', 'kekaeshi', 'ketaguri', 'kimedashi', 'kirikaeshi', 'komatasukui',
     'koshikudake', 'koshinage', 'kotehineri', 'kotenage', 'kozumatori', 'kubihineri', 'kubinage',
     'makiotoshi', 'mitokorozeme', 'nichonage', 'nimaigeri', 'okuridashi', 'okurigake',
-    'okurihikiotoshi', 'okurinage', 'okuritaoshi', 'okuritsuridashi', 'okuritsuriotoshi',
-    'oshidashi', 'sakatottari', 'shitatehineri', 'sotomuso', 'ushiromotare', 'uwatenage',
-    'yorikiri',
+    'okurihikiotoshi', 'okuritaoshi', 'okuritsuridashi', 'okuritsuriotoshi', 'omata',
+    'osakate', 'oshidashi', 'oshitaoshi', 'sabaori', 'sakatottari', 'shitatedashinage',
+    'shitatehineri', 'shitatenage', 'shumokuzori', 'sokubiotoshi', 'sotogake', 'sotokomata',
+    'sotomuso', 'sototasukizori', 'sukuinage', 'susoharai', 'susotori', 'tasukizori',
+    'tokkurinage', 'tottari', 'tsukaminage', 'tsukidashi', 'tsukihiza', 'tsukiotoshi',
+    'tsukitaoshi', 'tsukite', 'tsumatori', 'tsuridashi', 'tsuriotoshi', 'tsutaezori', 'uchigake',
+    'uchimuso', 'ushiromotare', 'utchari', 'uwatedashinage', 'uwatehineri', 'uwatenage',
+    'yaguranage', 'yobimodoshi', 'yorikiri', 'zubuneri',
   ];
 
   const isReady = id => READY.indexOf(id) !== -1;

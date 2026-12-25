@@ -21,6 +21,7 @@ REF = os.path.join(HERE, 'ref', 'start.jpg')
 # The first image model is preferred; when it is out of capacity the next one is tried.
 IMAGE_MODELS, VIDEO_MODEL = ('gemini-nano-banana-3', 'gemini-3.1-flash-image', 'gemini-3-pro-image'), 'gemini-omni-1.2-flash'
 CLIP_SECONDS = (4, 3)
+CHECK_MODEL = 'gemini-3.8-flash'   # counts the people in each key picture
 # The models are rate limited: however many moves are in flight, only this many calls run at once.
 IMAGE_CALLS, VIDEO_CALLS = threading.Semaphore(4), threading.Semaphore(6)
 TRIES, WAIT = 150, 8   # a rate-limited call is tried again every 8 s for up to 20 minutes
@@ -82,7 +83,9 @@ def key_image(guide, out, desc):
                  + desc + " Match IMAGE B's horizontal positions precisely; do NOT reuse the pose or position from IMAGE A. "
                  "The wrestler in the blue belt is the one who starts on the left in IMAGE A; the wrestler in the red belt starts on the right. "
                  "The raised clay ring, its two straw bales, the purple canopy and the crowd stay exactly where they are in IMAGE A. "
-                 "Same fixed side-on camera and framing as IMAGE A. Both wrestlers fully visible. Exactly two people. No text."}]
+                 "Same fixed side-on camera and framing as IMAGE A. Both wrestlers fully visible. No text. "
+                 "There are EXACTLY TWO people in the picture: one wrestler in a blue belt and one in a red belt. "
+                 "Each wrestler appears once, where IMAGE B puts him; do not also leave a copy of a wrestler where he stood in IMAGE A."}]
     body = {"contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"responseModalities": ["TEXT", "IMAGE"], "imageConfig": {"aspectRatio": "16:9", "imageSize": "1K"}}}
     for round_ in range(20):
@@ -96,10 +99,28 @@ def key_image(guide, out, desc):
                 continue
             for p in (d.get('candidates') or [{}])[0].get('content', {}).get('parts', []):
                 if 'inlineData' in p:
-                    to_jpeg(base64.b64decode(p['inlineData']['data']), out)
+                    to_jpeg(base64.b64decode(p['inlineData']['data']), out + '.try.jpg')
+                    if count_people(out + '.try.jpg') != 2:   # the image model sometimes leaves a copy of a wrestler behind
+                        os.remove(out + '.try.jpg')
+                        break
+                    os.replace(out + '.try.jpg', out)
                     return dict(d.get('usageMetadata', {}), model=model)
         time.sleep(WAIT)
     raise RuntimeError('image model returned no picture')
+
+
+def count_people(jpg):
+    """How many people a text model sees in a picture; -1 when it cannot say."""
+    body = {"contents": [{"role": "user", "parts": [
+        {"inlineData": {"mimeType": "image/jpeg", "data": b64(jpg)}},
+        {"text": "Count the sumo wrestlers drawn in the foreground of this cartoon (ignore the crowd silhouettes in the background). Answer with the number only."}]}]}
+    url = f"https://aiplatform.googleapis.com/v1/projects/{PROJECT}/locations/global/publishers/google/models/{CHECK_MODEL}:generateContent"
+    try:
+        d = call(url, body)
+        text = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'])
+        return int(''.join(c for c in text if c.isdigit())[:1] or -1)
+    except (RuntimeError, KeyError, IndexError, ValueError):
+        return -1
 
 
 def find_video(o):

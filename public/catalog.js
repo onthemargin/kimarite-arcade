@@ -85,7 +85,11 @@
   const READY = [
     'abisetaoshi', 'amiuchi', 'ashitori', 'chongake', 'gasshohineri', 'harimanage', 'hatakikomi',
     'hikiotoshi', 'hikkake', 'ipponzeoi', 'isamiashi', 'izori', 'kainahineri', 'kakenage',
-    'kawazugake', 'kekaeshi', 'okurigake', 'oshidashi', 'sotomuso', 'ushiromotare', 'uwatenage',
+    'katasukashi', 'kawazugake', 'kekaeshi', 'ketaguri', 'kimedashi', 'kirikaeshi', 'komatasukui',
+    'koshikudake', 'koshinage', 'kotehineri', 'kotenage', 'kozumatori', 'kubihineri', 'kubinage',
+    'makiotoshi', 'mitokorozeme', 'nichonage', 'nimaigeri', 'okuridashi', 'okurigake',
+    'okurihikiotoshi', 'okurinage', 'okuritaoshi', 'okuritsuridashi', 'okuritsuriotoshi',
+    'oshidashi', 'sakatottari', 'shitatehineri', 'sotomuso', 'ushiromotare', 'uwatenage',
     'yorikiri',
   ];
 

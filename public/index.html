@@ -4,68 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kimarite Arcade — every way to win a sumo bout</title>
-<meta name="description" content="Kimarite Arcade: watch the winning moves of sumo as pixel-art replays, at full speed and in slow motion, explained in plain English.">
+<meta name="description" content="Kimarite Arcade: see how every sumo bout is won. Each winning move is a short looping cartoon, explained in plain English.">
 <meta name="theme-color" content="#16112b">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>Kimarite Arcade</h1>
-  <p class="tag">Every way to win a sumo bout, replayed fast and in slow motion.</p>
+  <p class="brand">Kimarite Arcade</p>
+  <h1 class="pitch">See exactly how a sumo bout is won.</h1>
+  <p class="sub">Sumo has 87 named ways to win. Each one here is a few-second cartoon on a loop, captioned in plain English, so you can name the move the next time you see it. <span class="blue">Blue</span> always wins, <span class="red">red</span> always loses.</p>
 </header>
 
 <main>
-  <section class="cabinet" aria-label="Replay">
-    <div class="screen">
-      <canvas id="stage" width="176" height="104" role="img" aria-label="Pixel-art replay of a sumo winning move"></canvas>
-      <video id="film" muted playsinline preload="auto" hidden></video>
-      <div id="banner" class="banner" hidden></div>
-    </div>
-    <p id="cue" class="cue">&nbsp;</p>
+  <div class="stagecol">
+    <section class="player" aria-label="Now playing">
+      <div class="screen">
+        <canvas id="stage" width="176" height="104" role="img" aria-label="Pixel-art replay of a sumo winning move"></canvas>
+        <video id="film" muted playsinline preload="auto" hidden></video>
+        <div id="banner" class="banner" hidden>
+          <p class="stamp"><span id="end-jp"></span><small id="end-en"></small></p>
+          <span class="again" aria-hidden="true"></span>
+        </div>
+      </div>
+      <p id="cue" class="cue" aria-live="off">&nbsp;</p>
+      <div class="title">
+        <h2 id="name-en">Loading…</h2>
+        <p class="jp"><span id="name-jp"></span> <span id="name-cat" class="chip"></span></p>
+      </div>
+    </section>
 
-    <div class="controls">
-      <div class="seg" role="group" aria-label="Speed">
-        <button id="fast" type="button" aria-pressed="true">Fast</button>
-        <button id="slow" type="button" aria-pressed="false">Slow motion</button>
-      </div>
-      <div class="seg" role="group" aria-label="Playback">
-        <button id="back" type="button" aria-label="Back one frame">&#9664;</button>
-        <button id="pause" type="button">Pause</button>
-        <button id="fwd" type="button" aria-label="Forward one frame">&#9654;</button>
-      </div>
-    </div>
-    <div id="looks" class="controls looks" hidden>
-      <div class="seg" role="group" aria-label="Look">
-        <button id="look-film" type="button" aria-pressed="true">Cartoon</button>
-        <button id="look-pixel" type="button" aria-pressed="false">Pixel</button>
-      </div>
-    </div>
-    <label class="scrub"><span class="sr-only">Position in the move</span>
-      <input id="scrub" type="range" min="0" max="1000" value="0" step="1">
-    </label>
-
-    <div class="now">
-      <h2 id="name-en">Loading…</h2>
-      <p class="jp"><span id="name-jp"></span> <span id="name-cat" class="chip"></span></p>
+    <section class="about" aria-label="About this move">
       <p id="what"></p>
       <p id="watch" class="watch"></p>
+      <p class="rule"><strong>How a bout ends:</strong> a wrestler loses the moment he <strong>steps out of the ring</strong> or <strong>touches the clay with anything but the soles of his feet</strong>. The move that made it happen is the <em>kimarite</em> (“kee-mah-ree-teh”).</p>
+    </section>
+  </div>
+
+  <section class="browse" aria-label="All moves">
+    <div class="browse-head">
+      <h2 class="list-title">All 87 moves <span id="count" class="chip"></span></h2>
+      <label class="search"><span class="sr-only">Search moves by name</span>
+        <input id="q" type="search" placeholder="Search: throw, trip, yorikiri…" autocomplete="off" spellcheck="false">
+      </label>
+      <div id="filters" class="filters" role="group" aria-label="Show"></div>
+      <p id="legend" class="legend">Gold-edged moves play now. Dashed ones are coming soon.</p>
     </div>
-  </section>
-
-  <section class="primer" aria-label="New to sumo?">
-    <h2>New to sumo?</h2>
-    <p>A bout is over the moment a wrestler <strong>steps out of the ring</strong> or <strong>touches the clay with anything but the soles of his feet</strong>. The move that made it happen is the <em>kimarite</em> (say “kee-mah-ree-teh”): there are 82 of them, plus 5 ways to lose by accident.</p>
-    <p>In every replay here, <span class="blue">blue</span> wins and <span class="red">red</span> loses.</p>
-  </section>
-
-  <section aria-label="All moves">
-    <h2 class="list-title">All 87 ways to win <span id="count" class="chip"></span></h2>
     <div id="list"></div>
+    <p id="none" class="none" hidden>No move matches. Try a shorter word.</p>
   </section>
 </main>
 
 <footer>
-  <p>Original pixel animation and wording. The cartoon clips are AI-generated from that pixel animation. Move names follow the standard list of 82 techniques and 5 non-technique wins.</p>
+  <p>The cartoon clips are AI-generated from our own pixel animation of each move. Wording is original. Move names follow the standard list of 82 techniques and 5 non-technique wins.</p>
   <p>Want to try or watch amateur sumo in the US? See the <a href="https://www.ussumo.org/" rel="noopener noreferrer">United States Sumo Federation</a>.</p>
 </footer>
 <noscript><p class="noscript">Kimarite Arcade needs JavaScript to play the replays.</p></noscript>

@@ -1,11 +1,11 @@
 // Kimarite Arcade — playback timing. A loop holds the starting stance, plays the move,
-// then holds the finish. Slow motion stretches only the move. No DOM.
+// then holds the finish under the end card before it replays. No DOM.
 (function (root) {
   'use strict';
-  const READY_MS = 700, DONE_MS = 1400;
+  const READY_MS = 700, DONE_MS = 2000;   // DONE_MS: how long the end card stays up
   const STEP_MS = 1000 / 15;   // the picture changes 15 times a second, like an old cabinet
 
-  const playMs = o => o.seconds * 1000 / o.speed;
+  const playMs = o => o.seconds * 1000;
   const total = o => READY_MS + playMs(o) + DONE_MS;
 
   // ms since the loop started -> { t: 0..1 through the move, phase: 'ready' | 'play' | 'done' }
@@ -15,9 +15,6 @@
     if (ms < READY_MS + playMs(o)) return { t: (ms - READY_MS) / playMs(o), phase: 'play' };
     return { t: 1, phase: 'done' };
   }
-
-  // The loop time at which the move is at position t (for the scrubber).
-  const elapsedFor = (t, o) => READY_MS + t * playMs(o) + STEP_MS / 2;
 
   // ---- cartoon video: clips joined end to end ----
   // frac is the position in the video (0..1); video.at are the joins in the video and
@@ -30,10 +27,10 @@
     const u = (frac - video.at[i - 1]) / (video.at[i] - video.at[i - 1]);
     return video.t[i - 1] + (video.t[i] - video.t[i - 1]) * u;
   }
-  // The clips are generated at an easy pace, so "fast" plays them at double speed.
-  const videoRate = speed => (speed === 1 ? 2 : 0.5);
+  // The clips are generated at an easy pace, so they play at double speed.
+  const VIDEO_RATE = 2;
 
-  const api = { moveT: moveT, videoRate: videoRate, READY_MS: READY_MS, DONE_MS: DONE_MS, STEP_MS: STEP_MS, total: total, at: at, elapsedFor: elapsedFor };
+  const api = { moveT: moveT, VIDEO_RATE: VIDEO_RATE, READY_MS: READY_MS, DONE_MS: DONE_MS, STEP_MS: STEP_MS, total: total, at: at };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.KAPlayer = api;
 })(typeof window !== 'undefined' ? window : globalThis);

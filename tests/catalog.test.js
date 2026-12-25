@@ -34,3 +34,35 @@ test('ready moves are real moves', () => {
   for (const id of C.READY) assert.ok(C.MOVES.some(m => m.id === id), id);
   assert.ok(C.READY.includes('yorikiri') && C.READY.includes('uwatenage'));
 });
+
+test('one move is always selected: the one asked for, or the first ready one', () => {
+  assert.strictEqual(C.pick('uwatenage'), 'uwatenage');
+  assert.strictEqual(C.pick(''), C.READY[0]);
+  assert.strictEqual(C.pick('oshidashi'), C.READY[0], 'a move without an animation cannot be selected');
+  assert.strictEqual(C.pick('nonsense'), C.READY[0]);
+});
+
+test('the list can be narrowed by group', () => {
+  assert.strictEqual(C.find({}).length, 87);
+  assert.strictEqual(C.find({ cat: 'all' }).length, 87);
+  assert.strictEqual(C.find({ cat: 'nagete' }).length, 13);
+  assert.deepStrictEqual(C.find({ cat: 'ready' }).map(m => m.id).sort(), C.READY.slice().sort());
+  const common = C.find({ cat: 'common' });
+  assert.ok(common.length > 10 && common.every(m => m.common));
+});
+
+test('the list can be searched by English or Japanese name, ignoring case and long-vowel marks', () => {
+  assert.ok(C.find({ q: 'THROW' }).length >= 10);
+  assert.ok(C.find({ q: 'throw' }).every(m => /throw/i.test(m.en)));
+  assert.ok(C.find({ q: 'omata' }).some(m => m.jp === 'Ōmata'));
+  assert.deepStrictEqual(C.find({ q: 'far-thigh' }).map(m => m.id), ['omata']);
+  assert.deepStrictEqual(C.find({ q: '  Yorikiri ' }).map(m => m.id), ['yorikiri']);
+  assert.deepStrictEqual(C.find({ q: 'push', cat: 'kihonwaza' }).map(m => m.id), ['oshidashi', 'oshitaoshi']);
+  assert.deepStrictEqual(C.find({ q: 'zzz' }), []);
+});
+
+test('moves that can be watched come first', () => {
+  const all = C.find({});
+  const firstSoon = all.findIndex(m => !C.READY.includes(m.id));
+  assert.strictEqual(firstSoon, C.READY.length);
+});

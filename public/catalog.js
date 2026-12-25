@@ -83,7 +83,25 @@
   // Moves with an animation file in moves/<id>.js. Everything else shows as coming soon.
   const READY = ['yorikiri', 'uwatenage'];
 
-  const api = { CATEGORIES: CATEGORIES, MOVES: MOVES, READY: READY };
+  const isReady = id => READY.indexOf(id) !== -1;
+
+  // The move to show: the one asked for if it can be watched, otherwise the first ready one.
+  const pick = id => (isReady(id) ? id : READY[0]);
+
+  // Lower case, long-vowel marks dropped, so "omata" finds "Ōmata".
+  const plain = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+  // The list, narrowed. cat: a category id, 'common', 'ready', or 'all'. q: part of a name.
+  // Moves that can be watched come first; otherwise the order of the standard list is kept.
+  function find(f) {
+    const cat = (f && f.cat) || 'all', q = plain(f && f.q);
+    const hit = MOVES.filter(m =>
+      (cat === 'all' || (cat === 'common' ? m.common : cat === 'ready' ? isReady(m.id) : m.cat === cat)) &&
+      (!q || plain(m.en).includes(q) || plain(m.jp).includes(q) || m.id.includes(q)));
+    return hit.filter(m => isReady(m.id)).concat(hit.filter(m => !isReady(m.id)));
+  }
+
+  const api = { CATEGORIES: CATEGORIES, MOVES: MOVES, READY: READY, isReady: isReady, pick: pick, find: find };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.KACatalog = api;
 })(typeof window !== 'undefined' ? window : globalThis);

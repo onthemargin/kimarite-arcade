@@ -1,6 +1,7 @@
 {
   "name": "kimarite-arcade",
   "private": true,
+  "license": "MIT",
   "type": "commonjs",
   "scripts": { "test": "node --test tests/*.test.js" }
 }

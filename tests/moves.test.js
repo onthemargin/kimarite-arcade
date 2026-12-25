@@ -8,8 +8,9 @@ const check = require('./contract.js');
 const dir = path.join(__dirname, '../public/moves');
 const files = fs.readdirSync(dir).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3)).sort();
 
-test('the ready list is exactly the move files that exist', () => {
-  assert.deepStrictEqual(C.READY.slice().sort(), files);
+test('every move has a move file, and every ready move is one of them', () => {
+  assert.deepStrictEqual(files, C.MOVES.map(m => m.id).sort());
+  for (const id of C.READY) assert.ok(files.includes(id), id);
 });
 
 for (const id of files) {
@@ -17,8 +18,13 @@ for (const id of files) {
     const move = require(path.join(dir, id + '.js'));
     assert.strictEqual(move.id, id, 'file name matches id');
     check(move);
+    assert.ok(move.video, 'every move declares its cartoon video');
+    // A move is listed as ready only once its video is in place.
     const film = path.join(__dirname, '../public/video', id + '.mp4');
-    assert.strictEqual(fs.existsSync(film), !!move.video, 'a move has a video file exactly when it declares video');
-    if (move.video) assert.ok(fs.statSync(film).size < 2 * 1024 * 1024, 'video is under 2 MB');
+    if (C.READY.includes(id)) {
+      assert.ok(fs.existsSync(film), 'a ready move ships its video');
+      const size = fs.statSync(film).size;
+      assert.ok(size > 100 * 1024 && size < 2 * 1024 * 1024, 'video is between 100 KB and 2 MB');
+    }
   });
 }

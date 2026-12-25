@@ -5,11 +5,13 @@ See exactly how a sumo bout is won. Sumo has 87 named ways to win: 82 winning te
 captioned in plain English, with one sentence on what happens and what to watch for. Made
 for people who are new to sumo. Blue always wins, red always loses.
 
-Two moves are ready so far (yorikiri and uwatenage); the rest are listed as coming soon.
+Every move has its pixel animation; the cartoons are being added in batches, and a move
+without one yet is listed as coming soon.
 
 There are no player controls. A move plays, an end card names it for a couple of seconds,
-and it plays again. One move is always selected when the page opens; the list of all 87
-can be searched by name and narrowed by group.
+and it plays again. One move is always selected when the page opens (yorikiri, the force
+out, which ends more bouts than any other); the list of all 87 can be searched by name and
+narrowed by group.
 
 Static site: plain HTML, CSS and JavaScript. No build step, no dependencies. The only media
 files are the cartoon clips in `public/video/`.
@@ -41,18 +43,32 @@ python3 -m http.server -d public 8000   # then open localhost:8000
 The page runs under a strict Content-Security-Policy: scripts, styles and video from the
 same origin only, no inline scripts, no data: URIs.
 
-## Adding a move
+## Making a move and its video
 
-Add `public/moves/<id>.js` (copy `yorikiri.js`), add the id to `READY` in `catalog.js`, and
-run the tests. `tests/contract.js` checks every move file: both wrestlers start on their
-feet inside the ring, nobody leaves the screen, the winner never touches down or steps out
-first, and red ends the way `result` says (`out` of the ring, or `down` on the clay). A move
-that declares `video` must ship `public/video/<id>.mp4`, and the other way round.
+1. Write `public/moves/<id>.js` (copy `yorikiri.js`): key poses, captions, one sentence on
+   what happens. `node tools/check.js <id>` holds it to `tests/contract.js`: both wrestlers
+   start on their feet inside the ring, nobody leaves the screen, the winner never touches
+   down or steps out first, and red ends the way `result` says (`out` of the ring, or `down`
+   on the clay). `tools/sheet.sh <id> out.png` puts eight frames on one sheet to look at.
+2. Write `tools/shots/<id>.json`: what the picture shows half way and at the finish, and
+   what happens in each of the two clips.
+3. `tools/film.py <id>` makes `public/video/<id>.mp4`. It renders the mid and finish frames
+   of the pixel animation as pose guides, has an image model redraw them in the style of
+   `tools/ref/start.jpg`, has a video model animate start to mid (4 s) and mid to finish
+   (3 s), and joins the clips. It runs on a Google Cloud VM with access to Vertex AI, costs
+   well under a dollar a move, and can be started again after a failure: finished steps are
+   kept in `.film/`. `tools/sheet.sh --video <id> out.png` shows eight frames of the result;
+   `tools/film.py --redo clips <id>` takes the clips again when the motion came out wrong.
+
+A move is listed as playable when its id is in `READY` in `catalog.js`; add it there once
+its video is in `public/video/` and you have watched it.
 
 ## Credits
 
-The pixel animation and all wording are original. The cartoon clips are AI-generated from
-that pixel animation. The move names and their grouping are the standard list used in
+The code, the pixel animation and all wording are original. The cartoon clips and the
+reference picture in `tools/ref/` are AI-generated (Google Gemini image and video models)
+from that pixel animation; the wrestlers are invented characters, not real people. The
+reference picture carries Google's content credentials marking it as AI-generated. The move names and their grouping are the standard list used in
 professional sumo.
 
 Licensed under the MIT license; see `LICENSE`.

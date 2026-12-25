@@ -166,8 +166,9 @@
   $('q').addEventListener('input', buildList);
   root.addEventListener('hashchange', function () { show(current()); });
 
+  const complete = C.READY.length === C.MOVES.length;
   $('count').textContent = C.READY.length + ' ready to watch';
-  $('legend').hidden = C.READY.length === C.MOVES.length;
+  $('count').hidden = $('legend').hidden = complete;
   buildFilters();
   buildList();
   show(current());

@@ -80,13 +80,21 @@
   const MOVES = [];
   for (const c of CATEGORIES) for (const r of ROWS[c.id]) MOVES.push({ id: r[0], jp: r[1], en: r[2], cat: c.id, common: !!r[3] });
 
-  // Moves with an animation file in moves/<id>.js. Everything else shows as coming soon.
-  const READY = ['yorikiri', 'uwatenage'];
+  // Moves whose cartoon video is finished. The rest have a move file but show as coming soon
+  // until their video is added here.
+  const READY = [
+    'abisetaoshi', 'amiuchi', 'ashitori', 'chongake', 'gasshohineri', 'harimanage', 'hatakikomi',
+    'hikiotoshi', 'hikkake', 'ipponzeoi', 'isamiashi', 'izori', 'kainahineri', 'kakenage',
+    'kawazugake', 'kekaeshi', 'okurigake', 'oshidashi', 'sotomuso', 'ushiromotare', 'uwatenage',
+    'yorikiri',
+  ];
 
   const isReady = id => READY.indexOf(id) !== -1;
 
-  // The move to show: the one asked for if it can be watched, otherwise the first ready one.
-  const pick = id => (isReady(id) ? id : READY[0]);
+  // The move to show: the one asked for if it can be watched, otherwise the move seen most
+  // often in real bouts.
+  const FIRST = 'yorikiri';
+  const pick = id => (isReady(id) ? id : isReady(FIRST) ? FIRST : READY[0]);
 
   // Lower case, long-vowel marks dropped, so "omata" finds "Ōmata".
   const plain = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();

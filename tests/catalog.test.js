@@ -30,16 +30,18 @@ test('every category has a plain English label first', () => {
   for (const c of C.CATEGORIES) assert.ok(c.en && c.jp && c.blurb, c.id);
 });
 
-test('ready moves are real moves', () => {
+test('ready moves are real moves, listed once', () => {
   for (const id of C.READY) assert.ok(C.MOVES.some(m => m.id === id), id);
+  assert.strictEqual(new Set(C.READY).size, C.READY.length);
   assert.ok(C.READY.includes('yorikiri') && C.READY.includes('uwatenage'));
 });
 
-test('one move is always selected: the one asked for, or the first ready one', () => {
+test('one move is always selected: the one asked for, or the most common move', () => {
   assert.strictEqual(C.pick('uwatenage'), 'uwatenage');
-  assert.strictEqual(C.pick(''), C.READY[0]);
-  assert.strictEqual(C.pick('oshidashi'), C.READY[0], 'a move without an animation cannot be selected');
-  assert.strictEqual(C.pick('nonsense'), C.READY[0]);
+  assert.strictEqual(C.pick('oshidashi'), 'oshidashi');
+  assert.strictEqual(C.pick(''), 'yorikiri');
+  assert.strictEqual(C.pick('nonsense'), 'yorikiri');
+  assert.ok(C.isReady(C.pick('')));
 });
 
 test('the list can be narrowed by group', () => {
@@ -64,5 +66,5 @@ test('the list can be searched by English or Japanese name, ignoring case and lo
 test('moves that can be watched come first', () => {
   const all = C.find({});
   const firstSoon = all.findIndex(m => !C.READY.includes(m.id));
-  assert.strictEqual(firstSoon, C.READY.length);
+  assert.ok(firstSoon === -1 || firstSoon === C.READY.length);
 });

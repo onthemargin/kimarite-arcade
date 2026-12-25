@@ -5,8 +5,7 @@ See exactly how a sumo bout is won. Sumo has 87 named ways to win: 82 winning te
 captioned in plain English, with one sentence on what happens and what to watch for. Made
 for people who are new to sumo. Blue always wins, red always loses.
 
-Every move has its pixel animation; the cartoons are being added in batches, and a move
-without one yet is listed as coming soon.
+All 87 have their cartoon.
 
 There are no player controls. A move plays, an end card names it for a couple of seconds,
 and it plays again. One move is always selected when the page opens (yorikiri, the force

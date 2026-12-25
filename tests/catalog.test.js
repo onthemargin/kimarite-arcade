@@ -30,6 +30,10 @@ test('every category has a plain English label first', () => {
   for (const c of C.CATEGORIES) assert.ok(c.en && c.jp && c.blurb, c.id);
 });
 
+test('every move can be watched', () => {
+  assert.deepStrictEqual(C.READY.slice().sort(), C.MOVES.map(m => m.id).sort());
+});
+
 test('ready moves are real moves, listed once', () => {
   for (const id of C.READY) assert.ok(C.MOVES.some(m => m.id === id), id);
   assert.strictEqual(new Set(C.READY).size, C.READY.length);

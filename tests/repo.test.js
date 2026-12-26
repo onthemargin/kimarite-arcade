@@ -21,7 +21,7 @@ const RULES = [
   ['a home directory path', new RegExp('/(ho' + 'me|Us' + 'ers)/[A-Za-z0-9_.-]+/')],
   ['an email address', new RegExp('[A-Za-z0-9._%+-]+@(?!users\\.noreply\\.github\\.com|anthropic\\.com)[A-Za-z0-9-]+\\.[a-z]{2,}')],
   ['a session link', new RegExp('claude\\.ai/' + 'code/')],
-  ['a private key', new RegExp('-----BEGIN [A-Z ]*PRIV' + 'ATE KEY')],
+  ['a private key', new RegExp('-{5}BEG' + 'IN [A-Z ]*PRIV' + 'ATE KEY')],
   ['an API key or token', new RegExp('AI' + 'za[0-9A-Za-z_-]{20,}|ya' + '29\\.[0-9A-Za-z_-]{20,}|gh[pousr]_[0-9A-Za-z]{30,}|sk-[A-Za-z0-9]{32,}|AK' + 'IA[0-9A-Z]{16}')],
   ['a cloud project or service account', new RegExp('gservice' + 'account\\.com|projects/[a-z][a-z0-9-]{4,}-[0-9]{4,}')],
 ];

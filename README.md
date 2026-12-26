@@ -9,11 +9,12 @@ All 87 have their cartoon.
 
 There are no player controls. A move plays, an end card names it for a couple of seconds,
 and it plays again. One move is always selected when the page opens (yorikiri, the force
-out, which ends more bouts than any other); the list of all 87 can be searched by name and
-narrowed by group.
+out, which ends more bouts than any other). The choices sit beside the cartoon: a search box
+and one flag per group of moves, with only the chosen group laid out, so on a wide screen the
+whole page fits without scrolling.
 
 Static site: plain HTML, CSS and JavaScript. No build step, no dependencies. The only media
-files are the cartoon clips in `public/video/`.
+files are the cartoon clips in `public/video/` and one small font in `public/fonts/`.
 
 ```
 npm test                                # node --test, needs Node 20+
@@ -71,4 +72,7 @@ from that pixel animation; the wrestlers are invented characters, not real peopl
 reference picture carries Google's content credentials marking it as AI-generated. The move names and their grouping are the standard list used in
 professional sumo.
 
-Licensed under the MIT license; see `LICENSE`.
+Headings are set in Dela Gothic One (a Latin subset, in `public/fonts/`), copyright the Dela
+Gothic Project Authors, under the SIL Open Font License 1.1; its licence is beside the file.
+
+Everything else is licensed under the MIT license; see `LICENSE`.

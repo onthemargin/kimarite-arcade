@@ -113,19 +113,26 @@
     for (const b of document.querySelectorAll('.move')) b.setAttribute('aria-current', String(b.dataset.id === id));
   }
 
-  // ---- the list of all 87: filter chips, search, then the moves grouped by category ----
-  let cat = 'all';
-  const FILTERS = [{ id: 'all', en: 'All' }]
-    .concat(C.READY.length < C.MOVES.length ? [{ id: 'ready', en: 'Ready to watch' }] : [])
-    .concat([{ id: 'common', en: 'Seen most often' }], C.CATEGORIES);
+  // ---- the list of all 87: search, then one flag per category. Only the chosen category's
+  // moves are laid out, so every choice fits beside the cartoon without scrolling the page. ----
+  let common = false, open;   // open: the category the person chose, or undefined (follow the move playing)
+  const FLAGS = C.CATEGORIES.map(c => ({ id: c.id, en: c.en, n: C.find({ cat: c.id }).length }))
+    .concat([{ id: 'common', en: 'Seen most often', n: C.find({ cat: 'common' }).length }]);
 
   function buildFilters() {
-    for (const f of FILTERS) {
-      const b = el('button', 'filter', f.en);
+    for (const f of FLAGS) {
+      const b = el('button', 'flag cat-' + f.id);
       b.type = 'button';
       b.dataset.cat = f.id;
-      b.appendChild(el('span', 'n', String(C.find({ cat: f.id }).length)));
-      b.addEventListener('click', function () { cat = f.id; buildList(); });
+      b.setAttribute('aria-controls', 'list');
+      b.appendChild(el('span', 'flag-name', f.en));
+      b.appendChild(el('span', 'n', String(f.n)));
+      b.addEventListener('click', function () {
+        common = f.id === 'common';
+        if (!common) open = f.id;
+        $('q').value = '';
+        buildList();
+      });
       $('filters').appendChild(b);
     }
   }
@@ -149,28 +156,37 @@
   }
 
   function buildList() {
-    const list = $('list'), hits = C.find({ cat: cat, q: $('q').value });
+    const list = $('list'), q = $('q').value.trim();
+    const groups = C.shelf({ q: q, common: common, open: open, current: current() });
+    const folding = !q && !common;          // one category at a time; otherwise every match, labelled
+    const shown = groups.filter(g => g.open);
     list.textContent = '';
-    for (const c of C.CATEGORIES) {
-      const moves = hits.filter(m => m.cat === c.id);
-      if (!moves.length) continue;
-      const sec = el('div', 'cat');
-      const h = el('h3', '', c.en);
-      h.appendChild(el('small', '', c.jp + ' · ' + moves.length));
-      sec.appendChild(h);
-      sec.appendChild(el('p', '', c.blurb));
+    list.className = folding ? 'one' : '';
+    for (const g of shown) {
+      const c = g.cat, sec = el('section', 'cat cat-' + c.id);
+      if (folding) {
+        const blurb = el('p', 'blurb');
+        blurb.appendChild(el('strong', '', c.jp + '. '));
+        blurb.appendChild(document.createTextNode(c.blurb));
+        sec.appendChild(blurb);
+      } else {
+        sec.appendChild(el('h3', 'cat-label', c.en));
+      }
       const grid = el('div', 'grid');
-      for (const m of moves) grid.appendChild(moveButton(m));
+      for (const m of g.moves) grid.appendChild(moveButton(m));
       sec.appendChild(grid);
       list.appendChild(sec);
     }
-    $('none').hidden = hits.length > 0;
-    for (const b of document.querySelectorAll('.filter')) b.setAttribute('aria-pressed', String(b.dataset.cat === cat));
+    $('none').hidden = shown.length > 0;
+    for (const b of document.querySelectorAll('.flag')) {
+      const on = !q && (common ? b.dataset.cat === 'common' : shown.length === 1 && b.dataset.cat === shown[0].cat.id);
+      b.setAttribute('aria-expanded', String(on));
+    }
     mark();
   }
 
-  $('q').addEventListener('input', buildList);
-  root.addEventListener('hashchange', function () { show(current()); });
+  $('q').addEventListener('input', function () { common = false; buildList(); });   // a search looks through all 87
+  root.addEventListener('hashchange', function () { show(current()); if (open === undefined) buildList(); });
 
   const complete = C.READY.length === C.MOVES.length;
   $('count').textContent = C.READY.length + ' ready to watch';

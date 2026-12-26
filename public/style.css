@@ -1,111 +1,179 @@
+/* Kimarite Arcade. The look: a night at the sumo hall, drawn like the cartoon.
+   Arena-dark page, a paper ranking board for the choices, ink outlines with hard shadows,
+   and one flag colour per category, like the banners outside the hall. */
+@font-face {
+  font-family: "Dela Gothic One"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/dela-gothic-one.woff2) format("woff2");
+}
 :root {
-  --bg: #16112b; --panel: #211940; --line: #3a2d63; --text: #f4efe1; --dim: #b9b0d6;
-  --gold: #f2c14e; --clay: #d4ac74; --blue: #6f8ff5; --red: #f0646f; --ink: #0b0818;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --night: #1a1538; --night-2: #261e4f; --line: #43367a; --ink: #0e0a1f;
+  --paper: #f6ead0; --paper-2: #eadab4; --card: #fffaf0;
+  --text: #f8f1df; --dim: #c5bbe2; --gold: #f5bd3a; --seal: #d3382f;
+  --blue: #7fa3ff; --red: #ff7b7b;
+  --display: "Dela Gothic One", "Arial Black", "Hiragino Kaku Gothic StdN", Impact, system-ui, sans-serif;
+  --body: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
-html { background: var(--bg); }
-body { margin: 0 auto; max-width: 1120px; padding: 0 12px 40px; color: var(--text);
-       font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+html { background: var(--night); }
+body { margin: 0 auto; max-width: 1440px; padding: 0 12px 28px; color: var(--text); font: 16px/1.5 var(--body);
+       background: radial-gradient(120% 60% at 70% 0%, var(--night-2), transparent 70%) no-repeat; }
 h1, h2, h3, p { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [hidden] { display: none !important; }
-.blue { color: var(--blue); font-weight: 700; } .red { color: var(--red); font-weight: 700; }
+.blue { color: var(--blue); font-weight: 800; } .red { color: var(--red); font-weight: 800; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.browse button:focus-visible, .browse input:focus-visible { outline-color: var(--seal); }
 
-/* ---- top of the page: what this is and why to stay ---- */
-header { padding: 16px 0 14px; max-width: 760px; }
-.brand { font: 800 13px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
-.pitch { margin-top: 10px; font: 800 clamp(26px, 6.4vw, 44px)/1.08 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: -.02em; text-wrap: balance; }
-.sub { margin-top: 10px; color: var(--dim); font-size: 16px; max-width: 62ch; }
+/* ---- top of the page: what this is, and the seal ---- */
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0 12px; }
+.pitch { font: 400 clamp(22px, 5.6vw, 36px)/1.12 var(--display); letter-spacing: .005em; text-wrap: balance; }
+.sub { margin-top: 6px; color: var(--dim); font-size: 15px; max-width: 64ch; }
+.brand { flex: none; padding: 7px 10px 8px; border-radius: 7px; background: var(--seal); color: var(--paper); transform: rotate(-4deg);
+         font: 400 12px/1.15 var(--display); letter-spacing: .04em; text-align: center; box-shadow: inset 0 0 0 2px var(--seal), inset 0 0 0 3.5px rgba(246, 234, 208, .75); }
 
-/* ---- the player: stays in view while the list scrolls ---- */
+/* ---- the cartoon: one inked frame holding the picture and its caption ---- */
 .stagecol { display: contents; }
-.player { background: var(--bg); padding: 6px 0 8px; margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
-.screen { position: relative; border: 3px solid var(--ink); border-radius: 8px; overflow: hidden; background: var(--ink); box-shadow: 0 0 0 2px var(--line); }
+.player { background: var(--night); margin: 0 -12px; padding: 6px 12px 8px; }
+.screen { position: relative; overflow: hidden; background: var(--ink); border: 3px solid var(--ink); border-bottom: 0; border-radius: 14px 14px 0 0; }
 canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; image-rendering: crisp-edges; image-rendering: pixelated; }
 video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); }
 canvas[hidden], video[hidden] { display: none; }
-.cue { margin: 8px 2px 0; min-height: 1.5em; text-align: center; font: 700 15px/1.5 var(--mono); color: var(--clay); }
-.title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 4px; }
-.title h2 { font-size: 22px; line-height: 1.2; }
-.jp { color: var(--gold); font: 700 14px/1.5 var(--mono); }
-.chip { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 99px;
-        color: var(--dim); font: 600 12px/1.6 var(--mono); vertical-align: middle; white-space: nowrap; }
+.cue { min-height: calc(1.35em + 18px); padding: 9px 12px; text-align: center; text-wrap: balance; font: 800 16px/1.35 var(--body); color: var(--ink);
+       background: var(--paper); border: 3px solid var(--ink); border-radius: 0 0 14px 14px; box-shadow: 5px 5px 0 var(--line); }
+.title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-top: 12px; }
+.title h2 { font: 400 22px/1.2 var(--display); }
+.jp { color: var(--gold); font: 400 14px/1.5 var(--display); }
+.chip { display: inline-block; padding: 1px 9px; border: 1.5px solid var(--line); border-radius: 99px;
+        color: var(--dim); font: 700 12px/1.6 var(--body); vertical-align: middle; white-space: nowrap; }
 
 /* ---- end card: the same finish for every move, then it plays again ---- */
 .banner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; pointer-events: none;
-          background: radial-gradient(ellipse at center, rgba(11, 8, 24, .55), rgba(11, 8, 24, .82)); animation: card-in .25s ease-out both; }
+          background: radial-gradient(ellipse at center, rgba(14, 10, 31, .5), rgba(14, 10, 31, .84)); animation: card-in .25s ease-out both; }
 .banner[hidden] { display: none; }
-.stamp { font: 800 clamp(22px, 6.5vw, 46px)/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--gold);
-         text-shadow: 3px 3px 0 #b3312f, 6px 6px 0 var(--ink); animation: stamp .45s cubic-bezier(.2, 1.5, .4, 1) both; }
-.stamp small { display: block; margin-top: 12px; font: 700 .42em/1.2 var(--mono); letter-spacing: .08em; color: var(--text); text-shadow: 2px 2px 0 var(--ink);
+.stamp { font: 400 clamp(22px, 6vw, 50px)/1 var(--display); letter-spacing: .02em; color: var(--gold);
+         text-shadow: 3px 3px 0 var(--seal), 6px 6px 0 var(--ink); animation: stamp .45s cubic-bezier(.2, 1.5, .4, 1) both; }
+.stamp small { display: block; margin-top: 14px; font: 800 .4em/1.2 var(--body); color: var(--text); text-shadow: 2px 2px 0 var(--ink);
                animation: rise .35s .3s ease-out both; }
-.again { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--gold); transform-origin: left;
+.again { position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: var(--gold); transform-origin: left;
          animation: drain var(--hold, 2000ms) linear both; }
 @keyframes card-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes stamp { from { opacity: 0; transform: scale(2.2) rotate(-6deg); } to { opacity: 1; transform: scale(1) rotate(-3deg); } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
-.about { padding: 10px 0 4px; }
-#what { font-size: 17px; }
-.watch { margin-top: 6px; color: var(--dim); }
-.rule { margin-top: 12px; padding: 10px 12px; border-left: 3px solid var(--gold); background: #1c1538; border-radius: 0 8px 8px 0; font-size: 14.5px; color: var(--dim); }
+.about { padding: 8px 0 4px; }
+#what { font-size: 16.5px; max-width: 70ch; }
+.watch { margin-top: 4px; color: var(--dim); max-width: 70ch; }
+.rule { margin-top: 12px; padding: 9px 12px; border-left: 4px solid var(--gold); background: rgba(38, 30, 79, .8); border-radius: 0 10px 10px 0;
+        font-size: 14px; color: var(--dim); max-width: 78ch; }
 .rule strong { color: var(--text); }
 
-/* ---- the list: search, filters, then 87 small tiles ---- */
-button { font: 700 14px/1 var(--mono); color: var(--text); background: #2c2256; border: 2px solid var(--line); cursor: pointer; touch-action: manipulation; }
-button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.browse { margin-top: 18px; min-width: 0; }
-.list-title { font: 800 17px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
-.search { display: block; margin-top: 10px; }
-.search input { width: 100%; height: 46px; padding: 0 14px; border-radius: 8px; border: 2px solid var(--line); background: var(--panel);
-                color: var(--text); font: 16px/1 system-ui, sans-serif; }
-.search input::placeholder { color: #8f86b3; }
-.filters { display: flex; gap: 6px; margin: 10px -12px 0; padding: 2px 12px 8px; overflow-x: auto; scrollbar-width: none; }
-.filters::-webkit-scrollbar { display: none; }
-.filter { flex: 0 0 auto; min-height: 38px; padding: 0 12px; border-radius: 99px; font: 600 14px/1 system-ui, sans-serif; white-space: nowrap; }
-.filter .n { margin-left: 6px; color: var(--dim); font: 600 12px/1 var(--mono); }
-.filter[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #1b1020; }
-.filter[aria-pressed="true"] .n { color: #1b1020; }
+/* ---- the choices: a paper ranking board. Search, two filters, then categories that fold ---- */
+.browse { margin-top: 16px; min-width: 0; padding: 12px; color: var(--ink); background: var(--paper);
+          border: 3px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--line); }
+.list-title { font: 400 18px/1.2 var(--display); }
+.browse .chip { color: #5d4d2c; border-color: #c9b582; }
+.search { display: block; margin-top: 8px; }
+.search input { width: 100%; height: 44px; padding: 0 14px; border-radius: 10px; border: 2px solid var(--ink); background: var(--card);
+                color: var(--ink); font: 16px/1 var(--body); }
+.search input::placeholder { color: #8a7a58; }
+.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; padding-bottom: 3px; }
+.legend { margin-top: 8px; color: #6b5a3a; font-size: 13px; }
 
-.cat h3 { margin: 16px 0 0; font-size: 17px; }
-.cat h3 small { color: var(--gold); font: 600 12px/1 var(--mono); margin-left: 8px; }
-.cat p { margin: 1px 0 8px; color: var(--dim); font-size: 13.5px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 6px; }
-.move { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; width: 100%;
-        min-height: 52px; padding: 7px 10px 7px 12px; border-radius: 6px; text-align: left; border-left: 4px solid var(--gold); }
-.move .e { font: 600 14px/1.2 system-ui, sans-serif; }
-.move .j { font: 600 11.5px/1.2 var(--mono); color: var(--gold); }
-.move:not(:disabled):hover { background: #382b6c; }
-.move[aria-current="true"] { background: var(--gold); border-color: var(--gold); color: #1b1020; }
-.move[aria-current="true"] .j { color: #4a3210; }
-.move:disabled { cursor: default; background: transparent; color: #a199c4; border: 1px dashed var(--line); }
-.move:disabled .j { color: #8178a3; }
-.legend { margin-top: 2px; color: #8f86b3; font-size: 13px; }
-.none { margin-top: 18px; color: var(--dim); }
+/* one flag per category, like the banners outside the hall; the chosen one is filled in */
+.flag, .cat { --flag: #4b4560; }
+.cat-kihonwaza { --flag: #d2452a; } .cat-nagete { --flag: #2f4fa8; } .cat-kakete { --flag: #1f7a57; } .cat-hinerite { --flag: #6b3fa0; }
+.cat-sorite { --flag: #a86a12; } .cat-tokushuwaza { --flag: #14737e; } .cat-hiwaza { --flag: #4b4560; } .cat-common { --flag: #b3246b; }
+.flag { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 38px; padding: 0 8px 0 0; overflow: hidden; text-align: left;
+        border: 2px solid var(--ink); border-radius: 10px; background: var(--card); box-shadow: 0 3px 0 var(--ink); }
+.flag::before { content: ""; flex: none; align-self: stretch; width: 11px; background: var(--flag); }
+.flag-name { flex: 1; min-width: 0; font: 400 clamp(11.5px, 3.2vw, 13.5px)/1.15 var(--display); }
+.flag .n { flex: none; min-width: 26px; padding: 2px 6px; border-radius: 99px; background: var(--flag); color: #fff; font: 800 12px/1.2 var(--body); text-align: center; }
+.flag:hover { background: #fff; }
+.flag[aria-expanded="true"] { background: var(--flag); color: #fff; transform: translateY(3px); box-shadow: none; }
+.flag[aria-expanded="true"] .n { background: #fff; color: var(--flag); }
 
-footer { margin-top: 34px; padding-top: 14px; border-top: 2px dashed var(--line); color: var(--dim); font-size: 14px; }
-footer p + p { margin-top: 8px; }
+#list { margin-top: 12px; padding-top: 10px; border-top: 2px solid var(--ink); }
+.cat + .cat { margin-top: 10px; }
+.blurb { margin-bottom: 8px; color: #5d4d2c; font-size: 13.5px; line-height: 1.35; }
+.blurb strong { color: var(--flag); font-weight: 800; }
+.cat-label { display: inline-block; margin-bottom: 6px; padding: 2px 9px; border-radius: 6px; background: var(--flag); color: #fff; font: 400 12.5px/1.4 var(--display); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 7px 7px; padding-bottom: 3px; }
+.move { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; width: 100%; min-height: 44px;
+        padding: 5px 9px; border-radius: 10px; border: 2px solid var(--ink); background: var(--card); text-align: left; box-shadow: 0 3px 0 var(--ink); }
+.move .e { font: 800 13px/1.2 var(--body); }
+.move .j { font: 700 11.5px/1.2 var(--body); color: #8a6417; }
+.move:not(:disabled):hover { background: #fff; }
+.move:not(:disabled):active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.move[aria-current="true"] { background: var(--gold); transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.move[aria-current="true"] .j { color: #5a3d06; }
+.move:disabled { cursor: default; background: transparent; color: #7d6e4e; border: 2px dashed #a9976b; box-shadow: none; }
+.move:disabled .j { color: #8a7a58; }
+.none { margin-top: 14px; color: #5d4d2c; }
+
+footer { margin-top: 26px; color: var(--dim); font-size: 13px; }
+footer p + p { margin-top: 6px; }
 footer a { color: var(--gold); }
 .noscript { text-align: center; color: var(--gold); }
 
-/* Phone held upright: the player sticks to the top so tapping a move never needs a scroll back. */
+/* Phone held upright: the cartoon sticks to the top so tapping a move never needs a scroll back. */
 @media (max-width: 899px) and (min-height: 620px) {
-  .player { position: sticky; top: 0; z-index: 5; border-bottom: 2px solid var(--line); }
+  .player { position: sticky; top: 0; z-index: 5; }
+  .title { margin-top: 10px; }
 }
-/* Wide screens: the player on the left stays put, the list scrolls on the right. */
+@media (max-width: 899px) {
+  /* the choices come straight after the move's description; the rules of a bout go last */
+  main { display: flex; flex-direction: column; }
+  .browse { order: 1; }
+  .rule { order: 2; margin-top: 18px; }
+  .title h2 { font-size: 19px; }
+  .cue { font-size: 15px; box-shadow: 4px 4px 0 var(--line); }
+}
+
+/* Wide screens: one page that does not scroll. The choices are on the left, the cartoon on the
+   right. Only the open category scrolls, and only when it cannot fit. */
 @media (min-width: 900px) {
-  body { padding: 0 24px 48px; }
-  header { padding: 28px 0 22px; }
-  main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-  .stagecol { display: block; position: sticky; top: 16px; }
-  .player { margin: 0; padding: 0; }
+  body { padding: 0 28px; }
+  header { padding: 16px 0 14px; }
+  main { display: grid; grid-template-areas: "browse stage"; grid-template-columns: minmax(340px, min(38vw, 540px)) minmax(0, 1fr); gap: 30px; align-items: start; }
+  .browse { grid-area: browse; margin-top: 0; }
+  .browse-head { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 14px; }
+  .search { margin-top: 0; }
+  .filters, .legend { grid-column: 1 / -1; }
+  .search input { height: 40px; }
+  .flag { min-height: 36px; }
+  .sub { max-width: none; }
+  .stagecol { grid-area: stage; display: block; min-width: 0; }
+  .player { margin: 0; padding: 0; background: none; }
   .title h2 { font-size: 28px; }
-  .browse { margin-top: 0; }
-  .filters { flex-wrap: wrap; overflow: visible; margin: 10px 0 0; padding: 0 0 4px; }
+  .jp { font-size: 16px; }
+  .cue { font-size: 18px; }
+  footer { margin: 0; padding: 10px 0 12px; font-size: 12px; display: flex; flex-wrap: wrap; gap: 0 18px; }
+  footer p + p { margin-top: 0; }
+}
+@media (min-width: 900px) and (min-height: 600px) {
+  body { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+  main { min-height: 0; align-items: stretch; }
+  .browse { display: flex; flex-direction: column; min-height: 0; }
+  #list { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 3px; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
+  .stagecol { overflow-y: auto; padding: 0 8px 8px 0; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  /* the picture gives up width before the text below it is pushed off the page */
+  .player { width: min(100%, max(420px, calc((100dvh - 446px) * 16 / 9))); }
+}
+/* A short laptop screen: one category's tiles drop their Japanese name (it stays in the title
+   under the cartoon) so even the biggest category, 19 moves, fits without scrolling. */
+@media (min-width: 900px) and (min-height: 600px) and (max-height: 840px) {
+  #list.one .move { min-height: 38px; padding: 2px 9px; }
+  #list.one .move .j { display: none; }
+  #list.one .grid { gap: 5px 6px; }
+  .flag { min-height: 33px; }
+  .filters { gap: 6px 7px; margin-top: 8px; }
+  #list { margin-top: 9px; padding-top: 8px; }
+  .blurb { margin-bottom: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .banner, .stamp, .stamp small, .again { animation: none; }
   .again { display: none; }
+  .move:active, .move[aria-current="true"], .flag[aria-expanded="true"] { transform: none; }
 }

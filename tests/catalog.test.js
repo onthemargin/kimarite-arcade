@@ -72,3 +72,27 @@ test('moves that can be watched come first', () => {
   const firstSoon = all.findIndex(m => !C.READY.includes(m.id));
   assert.ok(firstSoon === -1 || firstSoon === C.READY.length);
 });
+
+// ---- the shelf: categories that fold, so all 87 choices fit beside the cartoon ----
+test('the shelf lists every category, with only the one holding the current move open', () => {
+  const s = C.shelf({ current: 'uwatenage' });
+  assert.deepStrictEqual(s.map(g => g.cat.id), C.CATEGORIES.map(c => c.id));
+  assert.strictEqual(s.reduce((n, g) => n + g.moves.length, 0), 87);
+  assert.deepStrictEqual(s.filter(g => g.open).map(g => g.cat.id), ['nagete']);
+});
+
+test('a category the person opened stays open, whatever is playing; "none" folds them all', () => {
+  assert.deepStrictEqual(C.shelf({ current: 'uwatenage', open: 'sorite' }).filter(g => g.open).map(g => g.cat.id), ['sorite']);
+  assert.deepStrictEqual(C.shelf({ current: 'uwatenage', open: 'none' }).filter(g => g.open), []);
+  assert.deepStrictEqual(C.shelf({ current: 'uwatenage', open: 'nonsense' }).filter(g => g.open).map(g => g.cat.id), ['nagete']);
+});
+
+test('searching or asking for the common moves shows only the groups with a match, all open', () => {
+  const s = C.shelf({ current: 'yorikiri', q: 'throw' });
+  assert.ok(s.length >= 1 && s.length < 7);
+  assert.ok(s.every(g => g.open && g.moves.length > 0 && g.moves.every(m => /throw/i.test(m.en))));
+  const common = C.shelf({ current: 'yorikiri', common: true });
+  assert.ok(common.every(g => g.open && g.moves.every(m => m.common)));
+  assert.strictEqual(common.reduce((n, g) => n + g.moves.length, 0), C.find({ cat: 'common' }).length);
+  assert.deepStrictEqual(C.shelf({ current: 'yorikiri', q: 'zzz' }), []);
+});

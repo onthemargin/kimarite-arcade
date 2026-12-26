@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kimarite Arcade — every way to win a sumo bout</title>
 <meta name="description" content="Kimarite Arcade: see how every sumo bout is won. Each winning move is a short looping cartoon, explained in plain English.">
-<meta name="theme-color" content="#16112b">
+<meta name="theme-color" content="#1a1538">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <p class="brand">Kimarite Arcade</p>
-  <h1 class="pitch">See exactly how a sumo bout is won.</h1>
-  <p class="sub">Sumo has 87 named ways to win. Each one here is a few-second cartoon on a loop, captioned in plain English, so you can name the move the next time you see it. <span class="blue">Blue</span> always wins, <span class="red">red</span> always loses.</p>
+  <div class="masthead">
+    <h1 class="pitch">See exactly how a sumo bout is won.</h1>
+    <p class="sub">87 named ways to win, each a few-second cartoon in plain English. <span class="blue">Blue</span> always wins, <span class="red">red</span> always loses.</p>
+  </div>
+  <p class="brand">Kimarite<br>Arcade</p>
 </header>
 
 <main>
@@ -36,18 +38,19 @@
     <section class="about" aria-label="About this move">
       <p id="what"></p>
       <p id="watch" class="watch"></p>
-      <p class="rule"><strong>How a bout ends:</strong> a wrestler loses the moment he <strong>steps out of the ring</strong> or <strong>touches the clay with anything but the soles of his feet</strong>. The move that made it happen is the <em>kimarite</em> (“kee-mah-ree-teh”).</p>
     </section>
+
+    <p class="rule"><strong>How a bout ends:</strong> a wrestler loses the moment he <strong>steps out of the ring</strong> or <strong>touches the clay with anything but the soles of his feet</strong>. The move that made it happen is the <em>kimarite</em> (“kee-mah-ree-teh”).</p>
   </div>
 
   <section class="browse" aria-label="All moves">
     <div class="browse-head">
-      <h2 class="list-title">All 87 moves <span id="count" class="chip"></span></h2>
+      <h2 class="list-title">Pick a move <span id="count" class="chip"></span></h2>
       <label class="search"><span class="sr-only">Search moves by name</span>
         <input id="q" type="search" placeholder="Search: throw, trip, yorikiri…" autocomplete="off" spellcheck="false">
       </label>
-      <div id="filters" class="filters" role="group" aria-label="Show"></div>
-      <p id="legend" class="legend">Gold-edged moves play now. Dashed ones are coming soon.</p>
+      <div id="filters" class="filters" role="group" aria-label="Kinds of move"></div>
+      <p id="legend" class="legend">Dashed moves are coming soon.</p>
     </div>
     <div id="list"></div>
     <p id="none" class="none" hidden>No move matches. Try a shorter word.</p>

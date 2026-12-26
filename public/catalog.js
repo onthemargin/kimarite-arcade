@@ -119,7 +119,22 @@
     return hit.filter(m => isReady(m.id)).concat(hit.filter(m => !isReady(m.id)));
   }
 
-  const api = { CATEGORIES: CATEGORIES, MOVES: MOVES, READY: READY, isReady: isReady, pick: pick, find: find };
+  // The shelf: the list as categories that fold, so every choice fits beside the cartoon.
+  // Browsing, every category is listed and one is open: the one the person opened
+  // (open: a category id, or 'none'), else the one holding the move that is playing.
+  // Searching (q) or asking for the common moves, only groups with a match are listed, all open.
+  function shelf(f) {
+    f = f || {};
+    const narrowed = !!(f.common || plain(f.q || '').trim());
+    const hits = find({ cat: f.common ? 'common' : 'all', q: f.q });
+    const playing = MOVES.find(m => m.id === f.current);
+    const open = f.open === 'none' || CATEGORIES.some(c => c.id === f.open) ? f.open : playing && playing.cat;
+    return CATEGORIES
+      .map(c => ({ cat: c, moves: hits.filter(m => m.cat === c.id), open: narrowed || c.id === open }))
+      .filter(g => !narrowed || g.moves.length);
+  }
+
+  const api = { CATEGORIES: CATEGORIES, MOVES: MOVES, READY: READY, isReady: isReady, pick: pick, find: find, shelf: shelf };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.KACatalog = api;
 })(typeof window !== 'undefined' ? window : globalThis);

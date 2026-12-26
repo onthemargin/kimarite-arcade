@@ -42,7 +42,12 @@ test('the page fits a strict content security policy', () => {
   assert.doesNotMatch(html, /<(img|iframe|object|embed|form)\b/, 'no images, frames or forms');
   assert.doesNotMatch(html, /(src|action)="https?:/, 'nothing loaded from another origin');
   for (const [name, text] of [['style.css', css], ['app.js', app]]) {
-    assert.doesNotMatch(text, /url\(|@import|data:|fetch\(|XMLHttpRequest|https?:\/\//, name + ' loads nothing from elsewhere');
+    assert.doesNotMatch(text, /@import|data:|fetch\(|XMLHttpRequest|https?:\/\//, name + ' loads nothing from elsewhere');
+  }
+  const urls = [...css.matchAll(/url\(([^)]*)\)/g)].map(m => m[1].replace(/["']/g, ''));
+  for (const u of urls) {
+    assert.match(u, /^fonts\/[a-z-]+\.woff2$/, 'the stylesheet loads only our own font files: ' + u);
+    assert.ok(fs.existsSync(path.join(pub, u)), u + ' exists');
   }
   const scripts = [...html.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map(m => m[1]);
   assert.deepStrictEqual(scripts, ['catalog.js', 'rig.js', 'raster.js', 'player.js', 'app.js']);
@@ -52,4 +57,21 @@ test('it works on a phone and respects reduced motion', () => {
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1"/);
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /@keyframes/, 'the end card is animated');
+});
+
+test('wide screens: the choices are on the left, the cartoon on the right, and the page does not scroll', () => {
+  const wide = css.slice(css.indexOf('@media (min-width: 900px)'));
+  assert.match(wide, /grid-template-areas:\s*"browse stage"/);
+  assert.match(wide, /height:\s*100dvh/);
+});
+
+test('categories fold: each is a button that says whether it is open', () => {
+  assert.match(app, /C\.shelf\(/);
+  assert.match(app, /aria-expanded/);
+});
+
+test('the display font ships with its licence', () => {
+  assert.match(css, /@font-face/);
+  assert.match(css, /font-display:\s*swap/);
+  assert.match(fs.readFileSync(path.join(pub, 'fonts/OFL.txt'), 'utf8'), /SIL Open Font License/);
 });

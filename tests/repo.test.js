@@ -41,6 +41,6 @@ test('only the site, its tests and its tools are tracked', (t) => {
   const ok = /^(public\/|tests\/|tools\/|\.github\/workflows\/|README\.md$|CLAUDE\.md$|LICENSE$|package\.json$|\.gitignore$)/;
   for (const f of files) assert.ok(ok.test(f), 'unexpected file: ' + f);
   for (const f of files.filter(f => f.startsWith('public/'))) {
-    assert.ok(/\.(html|css|js)$|^public\/video\/[a-z]+\.mp4$/.test(f), 'the site ships only pages, styles, scripts and videos: ' + f);
+    assert.ok(/\.(html|css|js)$|^public\/video\/[a-z]+\.mp4$|^public\/fonts\/([a-z-]+\.woff2|OFL\.txt)$/.test(f), 'the site ships only pages, styles, scripts, videos and its font: ' + f);
   }
 });

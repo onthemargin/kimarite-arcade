@@ -31,18 +31,26 @@ HTML, CSS and JavaScript in `public/`. No build step, no dependencies, no server
 Most work here is on the look and layout. That is three files: `public/index.html`
 (structure), `public/style.css` (all styling) and `public/app.js` (wiring).
 
-- Colours, the monospace stack and other tokens are CSS variables at the top of `style.css`.
-  Change a token before adding a new colour.
-- Three layouts: a phone held upright (the player sticks to the top while the list scrolls),
-  a short or landscape phone (nothing sticks), and 900 px and wider (player on the left stays
-  put, list scrolls on the right). Check a change against all three.
+- The look is a night at the sumo hall drawn like the cartoon: an arena-dark page, a paper
+  board for the choices, ink outlines with hard offset shadows, one flag colour per category.
+  Colours and the two type stacks are CSS variables at the top of `style.css`; change a token
+  before adding a colour. Headings use the bundled display font (`public/fonts/`, Dela Gothic
+  One, Latin subset, SIL Open Font License, its licence beside it); body text is the system font.
+- The choices: a search box, then one flag button per category plus "Seen most often". Only
+  the chosen category's moves are laid out (`shelf()` in `catalog.js` decides which); a search
+  shows every match under category labels.
+- Three layouts: a phone held upright (the cartoon sticks to the top; the choices follow the
+  move's description), a short or landscape phone (nothing sticks), and 900 px and wider: one
+  page that does not scroll, choices on the left, cartoon on the right. On a wide screen every
+  category must fit without scrolling at 1366x768; check that after any change to the board.
 - The end card (`.banner`) is the same for every move: name stamp, English name, a bar that
   drains before the replay. Its hold time comes from `DONE_MS` in `player.js`.
 - With all 87 moves playable the "coming soon" styles and the legend are unused; keep them,
   they come back whenever a move is pulled from `READY`.
 - `tests/page.test.js` holds the page's shape: every id `app.js` looks up exists once, the
   value proposition is the `h1.pitch` in the header above the player, the player has no
-  controls, search and filters exist, and the page fits the content security policy. If a
+  controls, search and filters exist, wide screens put the choices on the left of a page that
+  does not scroll, and the page fits the content security policy. If a
   redesign needs to break one of these on purpose, change the test in the same commit and
   say why.
 - To look at a change, serve `public/` and open it; say in your summary whether you saw it
@@ -54,7 +62,7 @@ Most work here is on the look and layout. That is three files: `public/index.htm
   a browser goes in `catalog.js` or `player.js` (no DOM) with a test; `app.js` only wires it up.
 - The page runs under a strict Content-Security-Policy: scripts, styles and video from the
   same origin only. No inline scripts or event attributes, no data: URIs, no images, fonts or
-  libraries from elsewhere, no `fetch`.
+  libraries loaded from another site, no `fetch`.
 - Wording is for beginners: plain English first, the Japanese name second, no jargon. Blue
   always wins, red always loses.
 - Keep the README in step with what the code does.

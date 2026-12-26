@@ -9,9 +9,9 @@ All 87 have their cartoon.
 
 There are no player controls. A move plays, an end card names it for a couple of seconds,
 and it plays again. One move is always selected when the page opens (yorikiri, the force
-out, which ends more bouts than any other). The choices sit beside the cartoon: a search box
-and one flag per group of moves, with only the chosen group laid out, so on a wide screen the
-whole page fits without scrolling.
+out, which ends more bouts than any other). The choices sit beside the cartoon: one flag
+per group of moves, with only the chosen group laid out, so on a wide screen the whole page
+fits without scrolling.
 
 Static site: plain HTML, CSS and JavaScript. No build step, no dependencies. The only media
 files are the cartoon clips in `public/video/` and one small font in `public/fonts/`.
@@ -25,7 +25,7 @@ python3 -m http.server -d public 8000   # then open localhost:8000
 
 - `public/catalog.js` — all 87 moves with plain English names, grouped in 7 categories; the
   list of moves that can be watched (`READY`); `pick()` chooses the move to show and `find()`
-  searches and filters the list.
+  narrows the list; `shelf()` lays it out by category.
 - `public/moves/<id>.js` — one file per move: key poses, captions, and one sentence saying
   what happens. Blue (a) always wins; red (b) always loses.
 - `public/video/<id>.mp4` — the cartoon of a move: AI-generated clips between key poses

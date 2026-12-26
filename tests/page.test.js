@@ -27,13 +27,20 @@ test('the player has no controls: the cartoon just plays, silent and inline', ()
   assert.doesNotMatch(html, /<video[^>]*\scontrols/);
 });
 
-test('the list can be searched and filtered', () => {
-  assert.match(html, /<input id="q" type="search"/);
+test('the choices are the seven categories, nothing else: no search box, no extra filter', () => {
   assert.match(html, /id="filters"/);
+  assert.doesNotMatch(html, /<input/);
+  assert.doesNotMatch(app, /most often|'common'|\$\('q'\)/);
+  assert.match(app, /C\.CATEGORIES/);
 });
 
-test('beginners are told how a bout is won', () => {
-  assert.match(html, /steps out of the ring/);
+test('the headline tells beginners how a bout is won, and what a kimarite is', () => {
+  const header = html.slice(html.indexOf('<header>'), html.indexOf('</header>'));
+  assert.match(header, /steps out of the ring/);
+  assert.match(header, /soles of his feet/);
+  assert.match(header, /kimarite/);
+  assert.match(header, /kee-mah-ree-teh/);
+  assert.strictEqual(html.split('steps out of the ring').length - 1, 1, 'said once, not repeated lower down');
 });
 
 test('the page fits a strict content security policy', () => {

@@ -113,26 +113,19 @@
     for (const b of document.querySelectorAll('.move')) b.setAttribute('aria-current', String(b.dataset.id === id));
   }
 
-  // ---- the list of all 87: search, then one flag per category. Only the chosen category's
-  // moves are laid out, so every choice fits beside the cartoon without scrolling the page. ----
-  let common = false, open;   // open: the category the person chose, or undefined (follow the move playing)
-  const FLAGS = C.CATEGORIES.map(c => ({ id: c.id, en: c.en, n: C.find({ cat: c.id }).length }))
-    .concat([{ id: 'common', en: 'Seen most often', n: C.find({ cat: 'common' }).length }]);
+  // ---- the list of all 87: one flag per category. Only the chosen category's moves are
+  // laid out, so every choice fits beside the cartoon without scrolling the page. ----
+  let open;   // the category the person chose, or undefined (follow the move playing)
 
   function buildFilters() {
-    for (const f of FLAGS) {
-      const b = el('button', 'flag cat-' + f.id);
+    for (const c of C.CATEGORIES) {
+      const b = el('button', 'flag cat-' + c.id);
       b.type = 'button';
-      b.dataset.cat = f.id;
+      b.dataset.cat = c.id;
       b.setAttribute('aria-controls', 'list');
-      b.appendChild(el('span', 'flag-name', f.en));
-      b.appendChild(el('span', 'n', String(f.n)));
-      b.addEventListener('click', function () {
-        common = f.id === 'common';
-        if (!common) open = f.id;
-        $('q').value = '';
-        buildList();
-      });
+      b.appendChild(el('span', 'flag-name', c.en));
+      b.appendChild(el('span', 'n', String(C.find({ cat: c.id }).length)));
+      b.addEventListener('click', function () { open = c.id; buildList(); });
       $('filters').appendChild(b);
     }
   }
@@ -156,36 +149,23 @@
   }
 
   function buildList() {
-    const list = $('list'), q = $('q').value.trim();
-    const groups = C.shelf({ q: q, common: common, open: open, current: current() });
-    const folding = !q && !common;          // one category at a time; otherwise every match, labelled
-    const shown = groups.filter(g => g.open);
+    const list = $('list'), shown = C.shelf({ open: open, current: current() }).filter(g => g.open);
     list.textContent = '';
-    list.className = folding ? 'one' : '';
     for (const g of shown) {
       const c = g.cat, sec = el('section', 'cat cat-' + c.id);
-      if (folding) {
-        const blurb = el('p', 'blurb');
-        blurb.appendChild(el('strong', '', c.jp + '. '));
-        blurb.appendChild(document.createTextNode(c.blurb));
-        sec.appendChild(blurb);
-      } else {
-        sec.appendChild(el('h3', 'cat-label', c.en));
-      }
+      const blurb = el('p', 'blurb');
+      blurb.appendChild(el('strong', '', c.jp + '. '));
+      blurb.appendChild(document.createTextNode(c.blurb));
+      sec.appendChild(blurb);
       const grid = el('div', 'grid');
       for (const m of g.moves) grid.appendChild(moveButton(m));
       sec.appendChild(grid);
       list.appendChild(sec);
     }
-    $('none').hidden = shown.length > 0;
-    for (const b of document.querySelectorAll('.flag')) {
-      const on = !q && (common ? b.dataset.cat === 'common' : shown.length === 1 && b.dataset.cat === shown[0].cat.id);
-      b.setAttribute('aria-expanded', String(on));
-    }
+    for (const b of document.querySelectorAll('.flag')) b.setAttribute('aria-expanded', String(shown.some(g => g.cat.id === b.dataset.cat)));
     mark();
   }
 
-  $('q').addEventListener('input', function () { common = false; buildList(); });   // a search looks through all 87
   root.addEventListener('hashchange', function () { show(current()); if (open === undefined) buildList(); });
 
   const complete = C.READY.length === C.MOVES.length;

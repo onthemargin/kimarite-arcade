@@ -15,9 +15,9 @@ HTML, CSS and JavaScript in `public/`. No build step, no dependencies, no server
 ## Layout
 
 - `public/index.html`, `style.css`, `app.js` — the page: value proposition, the player (no
-  controls: the cartoon plays, an end card names the move, it plays again), the searchable list.
+  controls: the cartoon plays, an end card names the move, it plays again), the list of moves by category.
 - `public/catalog.js` — the 87 moves, 7 categories, `READY` (moves that are playable),
-  `pick()` (which move is selected) and `find()` (search and filters). No DOM.
+  `pick()` (which move is selected) and `find()` and `shelf()` (the list by category). No DOM.
 - `public/player.js` — timing and what the screen shows (`screen()`). No DOM.
 - `public/rig.js`, `public/raster.js` — the pixel animation: poses to joints, joints to pixels. No DOM.
 - `public/moves/<id>.js` — one file per move: key poses, captions, `what`, `watch`, `video`.
@@ -36,9 +36,10 @@ Most work here is on the look and layout. That is three files: `public/index.htm
   Colours and the two type stacks are CSS variables at the top of `style.css`; change a token
   before adding a colour. Headings use the bundled display font (`public/fonts/`, Dela Gothic
   One, Latin subset, SIL Open Font License, its licence beside it); body text is the system font.
-- The choices: a search box, then one flag button per category plus "Seen most often". Only
-  the chosen category's moves are laid out (`shelf()` in `catalog.js` decides which); a search
-  shows every match under category labels.
+- The choices: one flag button per category, nothing else (no search box, no other filter).
+  Only the chosen category's moves are laid out (`shelf()` in `catalog.js` decides which).
+- The headline block carries the pitch and, under it, how a bout is won and what a kimarite
+  is. That explanation appears once, there.
 - Three layouts: a phone held upright (the cartoon sticks to the top; the choices follow the
   move's description), a short or landscape phone (nothing sticks), and 900 px and wider: one
   page that does not scroll, choices on the left, cartoon on the right. On a wide screen every
@@ -49,7 +50,7 @@ Most work here is on the look and layout. That is three files: `public/index.htm
   they come back whenever a move is pulled from `READY`.
 - `tests/page.test.js` holds the page's shape: every id `app.js` looks up exists once, the
   value proposition is the `h1.pitch` in the header above the player, the player has no
-  controls, search and filters exist, wide screens put the choices on the left of a page that
+  controls, the seven categories are the only choices, wide screens put the choices on the left of a page that
   does not scroll, and the page fits the content security policy. If a
   redesign needs to break one of these on purpose, change the test in the same commit and
   say why.

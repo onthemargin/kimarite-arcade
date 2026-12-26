@@ -26,22 +26,24 @@
   // ---- playback ----
   let move = null, entry = null, elapsed = 0, last = 0, shown = '';
 
-  // The cartoon video. The pixel replay on the canvas only stands in if a video cannot play.
+  // The cartoon video. The pixel replay on the canvas stands in only if a video cannot play;
+  // while a video is loading the screen waits, so the pixel version never flashes up first.
   const film = $('film');
-  let filmOk = false, replay = 0;
-  const filming = () => !!(move && move.video && filmOk);
+  let filmOk = false, filmFailed = false, replay = 0;
+  const mode = () => (move ? P.screen({ video: !!move.video, loaded: filmOk, failed: filmFailed }) : 'wait');
+  const filming = () => mode() === 'film';
   const filmFrac = () => (film.duration ? film.currentTime / film.duration : 0);
   function playFilm() { film.playbackRate = P.VIDEO_RATE; const p = film.play(); if (p && p.catch) p.catch(function () {}); }
   function applyFilm() {
-    const on = filming();
-    film.hidden = !on;
-    $('stage').hidden = on;
+    const m = mode();
+    film.hidden = m === 'pixel';
+    $('stage').hidden = m !== 'pixel';
     root.clearTimeout(replay);
-    if (on && !still) playFilm();
+    if (m === 'film' && !still) playFilm();
     shown = '';
   }
   film.addEventListener('loadeddata', function () { filmOk = true; applyFilm(); });
-  film.addEventListener('error', function () { filmOk = false; applyFilm(); });
+  film.addEventListener('error', function () { if (move && move.video) { filmFailed = true; applyFilm(); } });
   // End of the clip: the end card shows for a short pause, then the clip plays again.
   film.addEventListener('ended', function () {
     if (still) return;
@@ -53,6 +55,10 @@
 
   function draw() {
     if (!move) return;
+    if (mode() === 'wait') {
+      if (shown !== 'wait') { shown = 'wait'; $('cue').textContent = 'Loading…'; $('banner').hidden = true; }
+      return;
+    }
     const st = filming()
       ? { t: P.moveT(filmFrac(), move.video), phase: film.ended ? 'done' : 'play' }
       : P.at(still ? P.READY_MS : elapsed, { seconds: move.seconds });
@@ -83,7 +89,7 @@
     if (!e) return;
     load(id, function (m) {
       move = m; entry = e; elapsed = 0; shown = '';
-      filmOk = false;
+      filmOk = false; filmFailed = false;
       $('banner').hidden = true;
       if (m.video) { film.src = 'video/' + id + '.mp4'; film.load(); } else film.removeAttribute('src');
       applyFilm();

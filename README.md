@@ -28,7 +28,7 @@ python3 -m http.server -d public 8000   # then open localhost:8000
 - `public/moves/<id>.js` — one file per move: key poses, captions, and one sentence saying
   what happens. Blue (a) always wins; red (b) always loses.
 - `public/video/<id>.mp4` — the cartoon of a move: AI-generated clips between key poses
-  taken from the pixel animation, joined into one silent 960x540 video under 2 MB. A move
+  taken from the pixel animation, joined into one silent 768x432 video of about 150 KB. A move
   file declares it with `video: { at, t }`, which maps the video's timeline to the move's so
   the captions stay in step.
 - `public/rig.js` — a wrestler is a pose (a handful of joint angles). `solve()` turns a pose
@@ -36,7 +36,8 @@ python3 -m http.server -d public 8000   # then open localhost:8000
 - `public/raster.js` — draws the hall and both wrestlers into a 176 x 104 buffer of palette
   colours. This pixel animation is the source for the cartoon's key frames, and the page
   shows it in place of a video that cannot play.
-- `public/player.js` — loop timing: hold the stance, play the move, hold the end card.
+- `public/player.js` — loop timing (hold the stance, play the move, hold the end card) and
+  what the screen shows: a short wait while a cartoon loads, never the pixel animation first.
 - `public/app.js` — the page.
 
 The page runs under a strict Content-Security-Policy: scripts, styles and video from the

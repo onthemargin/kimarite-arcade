@@ -24,7 +24,7 @@ for (const id of files) {
     if (C.READY.includes(id)) {
       assert.ok(fs.existsSync(film), 'a ready move ships its video');
       const size = fs.statSync(film).size;
-      assert.ok(size > 100 * 1024 && size < 2 * 1024 * 1024, 'video is between 100 KB and 2 MB');
+      assert.ok(size > 60 * 1024 && size < 400 * 1024, 'video is between 60 KB and 400 KB: small enough to start quickly');
     }
   });
 }

@@ -30,7 +30,14 @@
   // The clips are generated at an easy pace, so they play at double speed.
   const VIDEO_RATE = 2;
 
-  const api = { moveT: moveT, VIDEO_RATE: VIDEO_RATE, READY_MS: READY_MS, DONE_MS: DONE_MS, STEP_MS: STEP_MS, total: total, at: at };
+  // What the screen shows for a move. The pixel animation stands in only when a move has no
+  // cartoon or the cartoon cannot play, never while the cartoon is still loading.
+  function screen(m) {
+    if (!m.video || m.failed) return 'pixel';
+    return m.loaded ? 'film' : 'wait';
+  }
+
+  const api = { screen: screen, moveT: moveT, VIDEO_RATE: VIDEO_RATE, READY_MS: READY_MS, DONE_MS: DONE_MS, STEP_MS: STEP_MS, total: total, at: at };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.KAPlayer = api;
 })(typeof window !== 'undefined' ? window : globalThis);

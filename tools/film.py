@@ -6,7 +6,7 @@
 For each move: render the pixel animation's mid and finish frames as pose guides, have an
 image model redraw them in the cartoon style of tools/ref/start.jpg, have a video model
 animate start -> mid (4 s) and mid -> finish (3 s), and join the two clips into
-public/video/<id>.mp4 (silent, 960x540, under 2 MB).
+public/video/<id>.mp4 (silent, 768x432, about 170 KB).
 
 Each step is skipped when its output already exists in the work folder (.film/<id>/, not
 committed), so a failed run can simply be started again. Runs on a Google Cloud VM: the
@@ -161,10 +161,12 @@ def clip(first, last, out, prompt, seconds):
 
 
 def join(c1, c2, out):
-    f = ''.join('[%d:v]trim=duration=%d,setpts=PTS-STARTPTS,fps=24,scale=960:540,setsar=1[v%d];' % (i, s, i) for i, s in enumerate(CLIP_SECONDS))
-    for crf in (26, 30, 34):
+    # 768x432 at this quality is about 170 KB a move, half the size of 960x540, with no visible
+    # loss on flat cartoon shading; the player is never wider than about 620 CSS pixels.
+    f = ''.join('[%d:v]trim=duration=%d,setpts=PTS-STARTPTS,fps=24,scale=768:432:flags=lanczos,setsar=1[v%d];' % (i, s, i) for i, s in enumerate(CLIP_SECONDS))
+    for crf in (30, 33, 36):
         run('ffmpeg', '-v', 'error', '-y', '-i', c1, '-i', c2, '-filter_complex', f + '[v0][v1]concat=n=2:v=1:a=0[v]',
-            '-map', '[v]', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-f', 'mp4', out + '.part')
+            '-map', '[v]', '-an', '-c:v', 'libx264', '-preset', 'veryslow', '-tune', 'animation', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-f', 'mp4', out + '.part')
         if os.path.getsize(out + '.part') < 1.9 * 1024 * 1024:
             os.replace(out + '.part', out)
             return
@@ -198,7 +200,7 @@ def film(mid_id, redo):
                     log.append(('video', clip(a, b, w(name), prompt, secs)))
                 made = True
         if made or 'join' in redo or not os.path.exists(out):
-            join(w('c1.mp4'), w('c2.mp4'), out)
+            join(w('c1.mp4'), w('c2.mp4'), out)   # --redo join: encode again from the kept clips, no model calls
         json.dump(log, open(w('usage.json'), 'a'))
         print('done ', mid_id, os.path.getsize(out) // 1024, 'KB', flush=True)
         return True

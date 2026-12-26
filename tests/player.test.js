@@ -38,3 +38,16 @@ test('video position maps to move position through the clip joins', () => {
   assert.strictEqual(P.moveT(-1, V), 0);
   assert.strictEqual(P.moveT(2, V), 1);
 });
+
+// What the screen shows for a move: its cartoon, a wait while the cartoon loads, or the
+// pixel animation. The pixel animation must never flash up in front of a cartoon that is
+// still loading.
+test('a loading cartoon shows a wait, not the pixel animation', () => {
+  assert.strictEqual(P.screen({ video: true, loaded: false, failed: false }), 'wait');
+  assert.strictEqual(P.screen({ video: true, loaded: true, failed: false }), 'film');
+});
+
+test('the pixel animation stands in only when there is no cartoon or it cannot play', () => {
+  assert.strictEqual(P.screen({ video: true, loaded: false, failed: true }), 'pixel');
+  assert.strictEqual(P.screen({ video: false, loaded: false, failed: false }), 'pixel');
+});
